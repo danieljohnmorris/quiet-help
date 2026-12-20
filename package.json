@@ -1,0 +1,79 @@
+{
+  "name": "quiet-help",
+  "version": "0.1.0",
+  "description": "Calm, zero-dependency help drawer and Resend route handler for Next.js, React, and static sites. No floating chat bubble, no helpdesk containers.",
+  "license": "MIT",
+  "author": "Daniel Morris <dan@lightningcv.io>",
+  "homepage": "https://github.com/danieljohnmorris/quiet-help#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danieljohnmorris/quiet-help.git"
+  },
+  "bugs": {
+    "url": "https://github.com/danieljohnmorris/quiet-help/issues"
+  },
+  "keywords": [
+    "nextjs",
+    "next",
+    "react",
+    "support",
+    "help-drawer",
+    "contact-form",
+    "resend",
+    "turnstile",
+    "web-component",
+    "faq",
+    "indie-saas"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./dist/element.js"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./next": {
+      "types": "./dist/next.d.ts",
+      "import": "./dist/next.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "import": "./dist/element.js"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && tsx --test tests/*.test.ts",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
