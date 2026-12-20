@@ -1,6 +1,6 @@
 {
   "name": "quiet-help",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Calm, zero-dependency help drawer and Resend route handler for Next.js, React, and static sites. No floating chat bubble, no helpdesk containers.",
   "license": "MIT",
   "author": "Daniel Morris <dan@lightningcv.io>",
@@ -37,19 +37,23 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     },
     "./next": {
       "types": "./dist/next.d.ts",
-      "import": "./dist/next.js"
+      "import": "./dist/next.js",
+      "default": "./dist/next.js"
     },
     "./react": {
       "types": "./dist/react.d.ts",
-      "import": "./dist/react.js"
+      "import": "./dist/react.js",
+      "default": "./dist/react.js"
     },
     "./element": {
       "types": "./dist/element.d.ts",
-      "import": "./dist/element.js"
+      "import": "./dist/element.js",
+      "default": "./dist/element.js"
     }
   },
   "engines": {

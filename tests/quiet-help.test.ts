@@ -325,4 +325,15 @@ describe("quiet-help/next handler and sinks", () => {
       "dist/react.js must start with a 'use client' directive for Next.js App Router",
     );
   });
+
+  it("exposes a default export condition on every subpath for CJS/tsx require(esm)", () => {
+    const pkg = JSON.parse(
+      readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+    ) as { exports: Record<string, Record<string, string>> };
+    for (const subpath of [".", "./next", "./react", "./element"]) {
+      const entry = pkg.exports[subpath];
+      assert.ok(entry?.import, `${subpath} missing import`);
+      assert.equal(entry?.default, entry?.import, `${subpath} should mirror import in default`);
+    }
+  });
 });
